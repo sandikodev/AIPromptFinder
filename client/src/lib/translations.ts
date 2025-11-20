@@ -1,0 +1,88 @@
+import type { Language } from "@/components/language-toggle";
+
+export const translations = {
+  en: {
+    appTitle: "AI Prompt Finder",
+    appSubtitle: "Generate perfect prompts for any AI platform",
+    uploadTitle: "Upload Your File",
+    uploadSubtitle: "Drag and drop or click to upload",
+    uploadFormats: "JPG, PNG, MP4, MOV, PDF - Max 50MB",
+    analyzing: "Analyzing",
+    analyzeButton: "Analyze File",
+    newAnalysis: "New Analysis",
+    summary: "Analysis Summary",
+    prompts: "Generated Prompts",
+    copyPrompt: "Copy Prompt",
+    copied: "Copied!",
+    characters: "characters",
+    history: "History",
+    clearHistory: "Clear History",
+    noHistory: "No analysis history yet",
+    noHistoryDesc: "Upload and analyze files to see them here",
+    deleteAnalysis: "Delete",
+    platforms: {
+      chatgpt: "ChatGPT",
+      claude: "Claude",
+      gemini: "Gemini",
+      canva: "Canva AI",
+      googleflow: "Google Flow",
+    },
+    fileTypes: {
+      image: "Image",
+      video: "Video",
+      pdf: "PDF Document",
+    },
+    errors: {
+      uploadFailed: "Upload failed. Please try again.",
+      analysisFailed: "Analysis failed. Please try again.",
+      invalidFile: "Invalid file type or size.",
+      networkError: "Network error. Please check your connection.",
+    },
+    dropzoneIdle: "Drop your file here",
+    dropzoneActive: "Release to upload",
+  },
+  id: {
+    appTitle: "AI Prompt Finder",
+    appSubtitle: "Hasilkan prompt sempurna untuk platform AI apapun",
+    uploadTitle: "Unggah File Anda",
+    uploadSubtitle: "Seret dan lepas atau klik untuk mengunggah",
+    uploadFormats: "JPG, PNG, MP4, MOV, PDF - Maks 50MB",
+    analyzing: "Menganalisis",
+    analyzeButton: "Analisis File",
+    newAnalysis: "Analisis Baru",
+    summary: "Ringkasan Analisis",
+    prompts: "Prompt yang Dihasilkan",
+    copyPrompt: "Salin Prompt",
+    copied: "Tersalin!",
+    characters: "karakter",
+    history: "Riwayat",
+    clearHistory: "Hapus Riwayat",
+    noHistory: "Belum ada riwayat analisis",
+    noHistoryDesc: "Unggah dan analisis file untuk melihatnya di sini",
+    deleteAnalysis: "Hapus",
+    platforms: {
+      chatgpt: "ChatGPT",
+      claude: "Claude",
+      gemini: "Gemini",
+      canva: "Canva AI",
+      googleflow: "Google Flow",
+    },
+    fileTypes: {
+      image: "Gambar",
+      video: "Video",
+      pdf: "Dokumen PDF",
+    },
+    errors: {
+      uploadFailed: "Unggahan gagal. Silakan coba lagi.",
+      analysisFailed: "Analisis gagal. Silakan coba lagi.",
+      invalidFile: "Tipe atau ukuran file tidak valid.",
+      networkError: "Kesalahan jaringan. Periksa koneksi Anda.",
+    },
+    dropzoneIdle: "Letakkan file Anda di sini",
+    dropzoneActive: "Lepaskan untuk mengunggah",
+  },
+};
+
+export function useTranslation(language: Language) {
+  return translations[language];
+}
