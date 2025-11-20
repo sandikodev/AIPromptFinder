@@ -2,37 +2,45 @@ import type { Analysis } from "@shared/schema";
 import { z } from "zod";
 
 const rawAnalysisSchema = z.object({
-  id: z.string(),
-  fileName: z.string(),
-  fileType: z.string(),
-  fileSize: z.string(),
-  timestamp: z.string().or(z.date()).transform((val) => {
-    if (val instanceof Date) return val;
-    const date = new Date(val);
-    if (isNaN(date.getTime())) {
-      console.error("Invalid timestamp received:", val);
-      return new Date();
-    }
-    return date;
-  }),
-  summary: z.string(),
-  prompts: z.record(z.string()),
+  id: z.string().min(1),
+  fileName: z.string().min(1),
+  fileType: z.string().min(1),
+  fileSize: z.string().min(1),
+  timestamp: z.union([
+    z.string().transform((val) => {
+      const date = new Date(val);
+      if (isNaN(date.getTime())) {
+        throw new Error(`Invalid ISO timestamp: ${val}`);
+      }
+      return date;
+    }),
+    z.date(),
+  ]),
+  summary: z.string().min(1),
+  prompts: z.record(z.string().min(1)),
 });
 
 export function normalizeAnalysis(raw: any): Analysis {
-  try {
-    const parsed = rawAnalysisSchema.parse(raw);
-    return parsed as Analysis;
-  } catch (error) {
-    console.error("Failed to normalize analysis:", error, raw);
-    return {
-      ...raw,
-      timestamp: new Date(raw.timestamp || Date.now()),
-      prompts: raw.prompts || {},
-    } as Analysis;
+  const result = rawAnalysisSchema.safeParse(raw);
+  
+  if (!result.success) {
+    console.error("Failed to parse analysis data:", result.error, raw);
+    throw new Error(`Invalid analysis data: ${result.error.message}`);
   }
+  
+  return result.data as Analysis;
 }
 
 export function normalizeAnalyses(rawList: any[]): Analysis[] {
-  return rawList.map(normalizeAnalysis);
+  const normalized: Analysis[] = [];
+  
+  for (const raw of rawList) {
+    try {
+      normalized.push(normalizeAnalysis(raw));
+    } catch (error) {
+      console.error("Skipping malformed analysis entry:", error, raw);
+    }
+  }
+  
+  return normalized;
 }

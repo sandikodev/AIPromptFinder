@@ -50,10 +50,10 @@ export default function HomePage({ language }: HomePageProps) {
             : "Prompts generated for all platforms",
       });
     },
-    onError: () => {
+    onError: (error: Error) => {
       toast({
         title: language === "id" ? "Analisis Gagal" : "Analysis Failed",
-        description: t.errors.analysisFailed,
+        description: error.message || t.errors.analysisFailed,
         variant: "destructive",
       });
     },
